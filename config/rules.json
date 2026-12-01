@@ -1,0 +1,40 @@
+{
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "startingCash": 1500,
+  "startBonus": 200,
+  "jailFine": 50,
+  "jailTurnsFromGoToJailSpace": 2,
+  "jailTurnsFromTripleDouble": 3,
+  "tripleDoubleLimit": 3,
+  "diceSides": 6,
+  "maxHousesPerProperty": 4,
+  "railroadRents": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "taxRounding": "Down",
+  "utilityRent": {
+    "oneOwned": 20,
+    "bothOwned": 40,
+    "perProperty": 2,
+    "perHouse": 3,
+    "perHotel": 10
+  },
+  "sellRefundPercent": 70,
+  "mortgagePercent": 50,
+  "mortgageInterestPercent": 10,
+  "hotelCostMultiplier": 3,
+  "autoEndTurn": true,
+  "auctionsEnabled": true,
+  "auctionMinBid": 10,
+  "auctionMinIncrement": 10,
+  "auctionSeconds": 10,
+  "turnTimeLimitSeconds": 90,
+  "disconnectedGraceSeconds": 20,
+  "disconnectedEliminationSeconds": 180,
+  "_comment": "Tymczasowe reguły. hotelCostMultiplier: hotel kosztuje tyle razy więcej niż domek. autoEndTurn: tura kończy się sama po rzucie (bez dubla), gdy nie ma zakupu ani licytacji i gotówka >= 0. auctionsEnabled: odmowa kupna uruchamia licytację; auctionMinBid, auctionMinIncrement: najniższa oferta i minimalne podbicie; auctionSeconds: czas bez nowej oferty (10 s), po którym licytacja się kończy. disconnectedGraceSeconds: po tylu sekundach bez połączenia serwer pomija turę gracza i wycofuje go z licytacji (0 = wyłączone). disconnectedEliminationSeconds: po tylu sekundach bez połączenia gracz wypada z gry (bankructwo; 0 = nigdy). turnTimeLimitSeconds: czas na turę, liczony od jej początku i od każdego rzutu (0 = bez limitu). Czynsz: cały kraj w ręku = 2x czynsz podstawowy, domki 10x/15x/20x/25x, hotel 50x czynszu podstawowego (board.json). Wszystkie wartości: TODO: ustalić. taxRounding: Down | Up | Nearest. Hipoteka: mortgagePercent % ceny zakupu wypłaca bank; wykup kosztuje wartość hipoteki + mortgageInterestPercent % odsetek; zastawiona posiadłość nie daje czynszu, nie można na niej (ani w jej kraju) budować ani jej wymieniać; sprzedaż zastawionej płaci sprzedaż minus hipoteka. Czynsz mediów = (oneOwned lub bothOwned) + perProperty*miejscowości + perHouse*domki + perHotel*hotele właściciela. sellRefundPercent: procent ceny (zakupu posiadłości lub kroku budowy) zwracany przy sprzedaży do banku, zaokrąglany w dół. Majątek bankruta wraca do banku (TODO: ustalić).",
+  "status": "TODO: ustalić"
+}

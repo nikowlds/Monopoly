@@ -1,0 +1,134 @@
+{
+  "_comment": "Tymczasowy zestaw kart. Wszystkie wartości: TODO: ustalić. Pole 'type' wybiera efekt (klasa z [CardEffectType]); pozostałe pola (amount, targetSpace, ...) to parametry efektu. MoveToSpace rusza do przodu i nie może wskazywać pola Chance.",
+  "cards": [
+    {
+      "id": "get-out-of-jail-1",
+      "type": "GetOutOfJailFree",
+      "text": "Karta wyjścia z więzienia. Zatrzymaj ją do czasu użycia.",
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "get-out-of-jail-2",
+      "type": "GetOutOfJailFree",
+      "text": "Karta wyjścia z więzienia. Zatrzymaj ją do czasu użycia.",
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "pay-players-10",
+      "type": "PayOtherPlayers",
+      "text": "Urodziny! Zapłać każdemu graczowi 10.",
+      "amount": 10,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "pay-players-20",
+      "type": "PayOtherPlayers",
+      "text": "Zrzutka na remont. Zapłać każdemu graczowi 20.",
+      "amount": 20,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "contest-prize-100",
+      "type": "Reward",
+      "text": "Wygrałeś zawody. Odbierz 100.",
+      "amount": 100,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "contest-prize-50",
+      "type": "Reward",
+      "text": "Wygrałeś konkurs. Odbierz 50.",
+      "amount": 50,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "contest-prize-150",
+      "type": "Reward",
+      "text": "Wygrałeś turniej. Odbierz 150.",
+      "amount": 150,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fine-50",
+      "type": "Penalty",
+      "text": "Mandat za złe parkowanie. Zapłać 50.",
+      "amount": 50,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fine-100",
+      "type": "Penalty",
+      "text": "Naprawa dachu. Zapłać 100.",
+      "amount": 100,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "move-to-start",
+      "type": "MoveToSpace",
+      "text": "Idź na Start.",
+      "targetSpace": 0,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "move-to-railroad-south",
+      "type": "MoveToSpace",
+      "text": "Jedź na Kolej Południe.",
+      "targetSpace": 25,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "move-to-last-property",
+      "type": "MoveToSpace",
+      "text": "Idź na ostatnią miejscowość.",
+      "targetSpace": 39,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fund-jail",
+      "type": "GetOutOfJailFree",
+      "deck": "fund",
+      "text": "Karta wyjścia z więzienia z Funduszu. Zatrzymaj ją do czasu użycia.",
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fund-reward-200",
+      "type": "Reward",
+      "deck": "fund",
+      "text": "Fundusz wypłaca Ci nagrodę.",
+      "amount": 200,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fund-reward-100",
+      "type": "Reward",
+      "deck": "fund",
+      "text": "Zwrot nadpłaty z funduszu.",
+      "amount": 100,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fund-fine-80",
+      "type": "Penalty",
+      "deck": "fund",
+      "text": "Opłata na rzecz funduszu.",
+      "amount": 80,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fund-fine-150",
+      "type": "Penalty",
+      "deck": "fund",
+      "text": "Składka do funduszu.",
+      "amount": 150,
+      "status": "TODO: ustalić"
+    },
+    {
+      "id": "fund-pay-players-15",
+      "type": "PayOtherPlayers",
+      "deck": "fund",
+      "text": "Zrzutka z funduszu. Zapłać każdemu graczowi 15.",
+      "amount": 15,
+      "status": "TODO: ustalić"
+    }
+  ]
+}

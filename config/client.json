@@ -1,0 +1,13 @@
+{
+  "_comment": "Ustawienia klienta. serverUrl to domyślny adres serwera wpisywany na ekranie startowym (można go zmienić w aplikacji). TODO: ustalić.",
+  "serverUrl": "http://localhost:5000",
+  "status": "TODO: ustalić",
+  "diceSound": "media/dice.wav",
+  "stepSound": "media/step.wav",
+  "moveStepMilliseconds": 500,
+  "purchaseSound": "media/purchase.wav",
+  "auctionWonSound": "media/auction_won.wav",
+  "diceAnimationMilliseconds": 1200,
+  "chanceImage": "media/chance.png",
+  "fundImage": "media/fund.png"
+}

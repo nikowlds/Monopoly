@@ -1,0 +1,602 @@
+{
+  "_comment": "Tymczasowy układ planszy. Wszystkie wartości: TODO: ustalić.",
+  "layout": {
+    "spaceCount": 40,
+    "cornerIndices": {
+      "Start": 0,
+      "Jail": 10,
+      "FreeParking": 20,
+      "GoToJail": 30
+    },
+    "railroadIndices": [
+      5,
+      15,
+      25,
+      35
+    ],
+    "propertiesPerSide": [
+      5,
+      6,
+      6,
+      5
+    ]
+  },
+  "spaces": [
+    {
+      "index": 0,
+      "type": "Start",
+      "name": "Start",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 1,
+      "type": "Property",
+      "name": "Miejscowość 1",
+      "country": "Kraj 1",
+      "price": 60,
+      "rentByOwnedProperties": [
+        6,
+        6,
+        12
+      ],
+      "rentByBuildings": [
+        60,
+        90,
+        120,
+        150,
+        300
+      ],
+      "buildCost": 30,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 2,
+      "type": "Chance",
+      "name": "Karta ze znakiem zapytania",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 3,
+      "type": "Property",
+      "name": "Miejscowość 2",
+      "country": "Kraj 1",
+      "price": 70,
+      "rentByOwnedProperties": [
+        7,
+        7,
+        14
+      ],
+      "rentByBuildings": [
+        70,
+        105,
+        140,
+        175,
+        350
+      ],
+      "buildCost": 30,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 4,
+      "type": "Property",
+      "name": "Miejscowość 3",
+      "country": "Kraj 1",
+      "price": 80,
+      "rentByOwnedProperties": [
+        8,
+        8,
+        16
+      ],
+      "rentByBuildings": [
+        80,
+        120,
+        160,
+        200,
+        400
+      ],
+      "buildCost": 40,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 5,
+      "type": "Railroad",
+      "name": "Kolej Północ",
+      "price": 90,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 6,
+      "type": "Property",
+      "name": "Miejscowość 4",
+      "country": "Kraj 2",
+      "price": 100,
+      "rentByOwnedProperties": [
+        10,
+        20
+      ],
+      "rentByBuildings": [
+        100,
+        150,
+        200,
+        250,
+        500
+      ],
+      "buildCost": 50,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 7,
+      "type": "Chance",
+      "deck": "fund",
+      "name": "Fundusz",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 8,
+      "type": "Property",
+      "name": "Miejscowość 5",
+      "country": "Kraj 2",
+      "price": 110,
+      "rentByOwnedProperties": [
+        11,
+        22
+      ],
+      "rentByBuildings": [
+        110,
+        165,
+        220,
+        275,
+        550
+      ],
+      "buildCost": 50,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 9,
+      "type": "Tax",
+      "name": "Podatek",
+      "taxPercent": 10,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 10,
+      "type": "Jail",
+      "name": "Więzienie",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 11,
+      "type": "Property",
+      "name": "Miejscowość 6",
+      "country": "Kraj 3",
+      "price": 120,
+      "rentByOwnedProperties": [
+        12,
+        12,
+        24
+      ],
+      "rentByBuildings": [
+        120,
+        180,
+        240,
+        300,
+        600
+      ],
+      "buildCost": 60,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 12,
+      "type": "Utility",
+      "name": "Elektrownia",
+      "price": 130,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 13,
+      "type": "Property",
+      "name": "Miejscowość 7",
+      "country": "Kraj 3",
+      "price": 140,
+      "rentByOwnedProperties": [
+        14,
+        14,
+        28
+      ],
+      "rentByBuildings": [
+        140,
+        210,
+        280,
+        350,
+        700
+      ],
+      "buildCost": 70,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 14,
+      "type": "Property",
+      "name": "Miejscowość 8",
+      "country": "Kraj 3",
+      "price": 150,
+      "rentByOwnedProperties": [
+        15,
+        15,
+        30
+      ],
+      "rentByBuildings": [
+        150,
+        225,
+        300,
+        375,
+        750
+      ],
+      "buildCost": 70,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 15,
+      "type": "Railroad",
+      "name": "Kolej Wschód",
+      "price": 160,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 16,
+      "type": "Property",
+      "name": "Miejscowość 9",
+      "country": "Kraj 4",
+      "price": 170,
+      "rentByOwnedProperties": [
+        17,
+        17,
+        34
+      ],
+      "rentByBuildings": [
+        170,
+        255,
+        340,
+        425,
+        850
+      ],
+      "buildCost": 80,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 17,
+      "type": "Chance",
+      "name": "Karta ze znakiem zapytania",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 18,
+      "type": "Property",
+      "name": "Miejscowość 10",
+      "country": "Kraj 4",
+      "price": 180,
+      "rentByOwnedProperties": [
+        18,
+        18,
+        36
+      ],
+      "rentByBuildings": [
+        180,
+        270,
+        360,
+        450,
+        900
+      ],
+      "buildCost": 90,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 19,
+      "type": "Property",
+      "name": "Miejscowość 11",
+      "country": "Kraj 4",
+      "price": 190,
+      "rentByOwnedProperties": [
+        19,
+        19,
+        38
+      ],
+      "rentByBuildings": [
+        190,
+        285,
+        380,
+        475,
+        950
+      ],
+      "buildCost": 90,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 20,
+      "type": "FreeParking",
+      "name": "Wakacje",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 21,
+      "type": "Property",
+      "name": "Miejscowość 12",
+      "country": "Kraj 5",
+      "price": 200,
+      "rentByOwnedProperties": [
+        20,
+        20,
+        40
+      ],
+      "rentByBuildings": [
+        200,
+        300,
+        400,
+        500,
+        1000
+      ],
+      "buildCost": 100,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 22,
+      "type": "Chance",
+      "name": "Karta ze znakiem zapytania",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 23,
+      "type": "Property",
+      "name": "Miejscowość 13",
+      "country": "Kraj 5",
+      "price": 210,
+      "rentByOwnedProperties": [
+        21,
+        21,
+        42
+      ],
+      "rentByBuildings": [
+        210,
+        315,
+        420,
+        525,
+        1050
+      ],
+      "buildCost": 100,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 24,
+      "type": "Property",
+      "name": "Miejscowość 14",
+      "country": "Kraj 5",
+      "price": 220,
+      "rentByOwnedProperties": [
+        22,
+        22,
+        44
+      ],
+      "rentByBuildings": [
+        220,
+        330,
+        440,
+        550,
+        1100
+      ],
+      "buildCost": 110,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 25,
+      "type": "Railroad",
+      "name": "Kolej Południe",
+      "price": 230,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 26,
+      "type": "Property",
+      "name": "Miejscowość 15",
+      "country": "Kraj 6",
+      "price": 240,
+      "rentByOwnedProperties": [
+        24,
+        24,
+        48
+      ],
+      "rentByBuildings": [
+        240,
+        360,
+        480,
+        600,
+        1200
+      ],
+      "buildCost": 120,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 27,
+      "type": "Property",
+      "name": "Miejscowość 16",
+      "country": "Kraj 6",
+      "price": 250,
+      "rentByOwnedProperties": [
+        25,
+        25,
+        50
+      ],
+      "rentByBuildings": [
+        250,
+        375,
+        500,
+        625,
+        1250
+      ],
+      "buildCost": 120,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 28,
+      "type": "Utility",
+      "name": "Wodociąg",
+      "price": 260,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 29,
+      "type": "Property",
+      "name": "Miejscowość 17",
+      "country": "Kraj 6",
+      "price": 270,
+      "rentByOwnedProperties": [
+        27,
+        27,
+        54
+      ],
+      "rentByBuildings": [
+        270,
+        405,
+        540,
+        675,
+        1350
+      ],
+      "buildCost": 130,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 30,
+      "type": "GoToJail",
+      "name": "Areszt",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 31,
+      "type": "Property",
+      "name": "Miejscowość 18",
+      "country": "Kraj 7",
+      "price": 280,
+      "rentByOwnedProperties": [
+        28,
+        56
+      ],
+      "rentByBuildings": [
+        280,
+        420,
+        560,
+        700,
+        1400
+      ],
+      "buildCost": 140,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 32,
+      "type": "Chance",
+      "deck": "fund",
+      "name": "Fundusz",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 33,
+      "type": "Property",
+      "name": "Miejscowość 19",
+      "country": "Kraj 7",
+      "price": 290,
+      "rentByOwnedProperties": [
+        29,
+        58
+      ],
+      "rentByBuildings": [
+        290,
+        435,
+        580,
+        725,
+        1450
+      ],
+      "buildCost": 140,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 34,
+      "type": "Chance",
+      "name": "Karta ze znakiem zapytania",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 35,
+      "type": "Railroad",
+      "name": "Kolej Zachód",
+      "price": 300,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 36,
+      "type": "Property",
+      "name": "Miejscowość 20",
+      "country": "Kraj 8",
+      "price": 310,
+      "rentByOwnedProperties": [
+        31,
+        31,
+        62
+      ],
+      "rentByBuildings": [
+        310,
+        465,
+        620,
+        775,
+        1550
+      ],
+      "buildCost": 150,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 37,
+      "type": "Chance",
+      "deck": "fund",
+      "name": "Fundusz",
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 38,
+      "type": "Property",
+      "name": "Miejscowość 21",
+      "country": "Kraj 8",
+      "price": 320,
+      "rentByOwnedProperties": [
+        32,
+        32,
+        64
+      ],
+      "rentByBuildings": [
+        320,
+        480,
+        640,
+        800,
+        1600
+      ],
+      "buildCost": 160,
+      "status": "TODO: ustalić"
+    },
+    {
+      "index": 39,
+      "type": "Property",
+      "name": "Miejscowość 22",
+      "country": "Kraj 8",
+      "price": 330,
+      "rentByOwnedProperties": [
+        33,
+        33,
+        66
+      ],
+      "rentByBuildings": [
+        330,
+        495,
+        660,
+        825,
+        1650
+      ],
+      "buildCost": 160,
+      "status": "TODO: ustalić"
+    }
+  ]
+}
