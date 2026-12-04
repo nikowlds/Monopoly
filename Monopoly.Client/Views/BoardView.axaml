@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             xmlns:ctrl="using:Monopoly.Client.Controls"
+             xmlns:views="using:Monopoly.Client.Views"
+             x:Class="Monopoly.Client.Views.BoardView"
+             x:DataType="vm:BoardViewModel">
+  <!-- The board has a fixed design size and the Viewbox scales it to the window: no scrolling. -->
+  <Viewbox Stretch="Uniform" Margin="8">
+    <Grid Width="{x:Static ctrl:BoardMetrics.BoardSize}" Height="{x:Static ctrl:BoardMetrics.BoardSize}">
+      <Border Background="#C9E4C5" BorderBrush="#222222" BorderThickness="2" />
+
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="22">
+        <!-- Two card containers: the last card drawn from each deck. -->
+        <Grid ColumnDefinitions="*,*" Width="820" ColumnSpacing="60">
+          <Border Grid.Column="0" Height="190" CornerRadius="14" Background="#FFF8DC" BorderBrush="#222222" BorderThickness="3" Padding="12">
+            <StackPanel Spacing="6" VerticalAlignment="Center">
+              <Image Source="{Binding LeftCard.Image}" Height="70" Stretch="Uniform" HorizontalAlignment="Center" IsVisible="{Binding LeftCard.HasImage}" />
+              <TextBlock Text="{Binding LeftCard.Title}" FontSize="26" FontWeight="Black" Foreground="Black" HorizontalAlignment="Center" />
+              <TextBlock Text="{Binding LeftCard.CardText}" FontSize="19" Foreground="Black" TextWrapping="Wrap" TextAlignment="Center" IsVisible="{Binding LeftCard.HasCard}" />
+              <TextBlock Text="{Binding LeftCard.DrawnBy}" FontSize="14" Foreground="Black" TextAlignment="Center" IsVisible="{Binding LeftCard.HasCard}" />
+              <TextBlock Text="Brak wylosowanej karty" FontSize="16" Foreground="#555555" TextAlignment="Center" IsVisible="{Binding LeftCard.HasNoCard}" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Height="190" CornerRadius="14" Background="#E3F2FD" BorderBrush="#222222" BorderThickness="3" Padding="12">
+            <StackPanel Spacing="6" VerticalAlignment="Center">
+              <Image Source="{Binding RightCard.Image}" Height="70" Stretch="Uniform" HorizontalAlignment="Center" IsVisible="{Binding RightCard.HasImage}" />
+              <TextBlock Text="{Binding RightCard.Title}" FontSize="26" FontWeight="Black" Foreground="Black" HorizontalAlignment="Center" />
+              <TextBlock Text="{Binding RightCard.CardText}" FontSize="19" Foreground="Black" TextWrapping="Wrap" TextAlignment="Center" IsVisible="{Binding RightCard.HasCard}" />
+              <TextBlock Text="{Binding RightCard.DrawnBy}" FontSize="14" Foreground="Black" TextAlignment="Center" IsVisible="{Binding RightCard.HasCard}" />
+              <TextBlock Text="Brak wylosowanej karty" FontSize="16" Foreground="#555555" TextAlignment="Center" IsVisible="{Binding RightCard.HasNoCard}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <TextBlock Text="MONOPOLY" FontSize="80" FontWeight="Black" Foreground="Black" HorizontalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" Spacing="28" HorizontalAlignment="Center">
+          <Border Width="120" Height="120" CornerRadius="18" Background="White" BorderBrush="#222222" BorderThickness="3">
+            <TextBlock Text="{Binding Dice.Die1}" FontSize="70" FontWeight="Bold" Foreground="Black"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <Border Width="120" Height="120" CornerRadius="18" Background="White" BorderBrush="#222222" BorderThickness="3">
+            <TextBlock Text="{Binding Dice.Die2}" FontSize="70" FontWeight="Bold" Foreground="Black"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </StackPanel>
+        <TextBlock Text="{Binding Dice.Caption}" FontSize="28" Foreground="Black" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <ItemsControl ItemsSource="{Binding Spaces}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <ctrl:BoardPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SpaceViewModel">
+            <views:SpaceView />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </Viewbox>
+</UserControl>

@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             x:Class="Monopoly.Client.Views.TradeWindowView"
+             x:DataType="vm:TradeViewModel">
+  <Grid Background="#99000000">
+    <Border Width="780" MaxHeight="720" Margin="20" Padding="16" CornerRadius="12" Background="White"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Wymiana" FontSize="26" FontWeight="Bold" />
+
+        <!-- Step 1: choose the player. Nothing else is shown until then. -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,8,0,8">
+          <TextBlock Text="Wymieniam się z graczem:" VerticalAlignment="Center" />
+          <ComboBox ItemsSource="{Binding Partners}" SelectedItem="{Binding SelectedPartner}" MinWidth="220"
+                    PlaceholderText="Wybierz gracza">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:PlayerChoice">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,10,0,0">
+          <Border Background="#FFCDD2" CornerRadius="6" Padding="8" IsVisible="{Binding HasError}">
+            <TextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" Foreground="Black" />
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Wyślij propozycję" Command="{Binding SendCommand}" IsVisible="{Binding HasPartner}" />
+            <Button Content="Zamknij" Command="{Binding CloseCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" FontSize="12" Margin="0,0,0,6"
+                   Text="Suwaki sięgają do tego, co dany gracz naprawdę ma. Nie ma innego limitu: wymiana może być nawet 0 zł za kilka miejscowości. Druga strona musi ją zaakceptować." />
+
+        <TextBlock Text="Wybierz gracza, żeby zobaczyć jego gotówkę, karty i miejscowości." FontStyle="Italic"
+                   IsVisible="{Binding HasNoPartner}" />
+
+        <!-- Step 2: after choosing a player, both sides of the trade appear. -->
+        <Panel IsVisible="{Binding HasPartner}">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+              <StackPanel Grid.Column="0" Spacing="6">
+                <TextBlock Text="Oddaję" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding MyInfo}" TextWrapping="Wrap" FontSize="12" />
+                <TextBlock Text="{Binding OfferedCashLabel}" />
+                <Slider Minimum="0" Maximum="{Binding OfferedCashMax}" Value="{Binding OfferedCash}"
+                        SmallChange="1" LargeChange="10" IsEnabled="{Binding HasOfferedCash}" />
+                <TextBlock Text="{Binding OfferedJailCardsLabel}" />
+                <Slider Minimum="0" Maximum="{Binding OfferedJailCardsMax}" Value="{Binding OfferedJailCards}"
+                        SmallChange="1" LargeChange="1" IsEnabled="{Binding HasOfferedJailCards}" />
+                <TextBlock Text="Posiadłości" />
+                <ItemsControl ItemsSource="{Binding OfferedSpaces}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SelectableSpace">
+                      <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Text}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <StackPanel Grid.Column="1" Spacing="6">
+                <TextBlock Text="Chcę dostać" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding PartnerInfo}" TextWrapping="Wrap" FontSize="12" />
+                <TextBlock Text="{Binding RequestedCashLabel}" />
+                <Slider Minimum="0" Maximum="{Binding RequestedCashMax}" Value="{Binding RequestedCash}"
+                        SmallChange="1" LargeChange="10" IsEnabled="{Binding HasRequestedCash}" />
+                <TextBlock Text="{Binding RequestedJailCardsLabel}" />
+                <Slider Minimum="0" Maximum="{Binding RequestedJailCardsMax}" Value="{Binding RequestedJailCards}"
+                        SmallChange="1" LargeChange="1" IsEnabled="{Binding HasRequestedJailCards}" />
+                <TextBlock Text="Posiadłości" />
+                <ItemsControl ItemsSource="{Binding RequestedSpaces}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SelectableSpace">
+                      <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Text}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Grid>
+          </ScrollViewer>
+        </Panel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

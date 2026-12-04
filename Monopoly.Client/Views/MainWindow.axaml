@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Monopoly.Client.ViewModels"
+        xmlns:views="using:Monopoly.Client.Views"
+        x:Class="Monopoly.Client.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Monopoly" Width="1480" Height="900" MinWidth="1000" MinHeight="650">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="#FFCDD2" Padding="10" IsVisible="{Binding HasConfigError}">
+      <TextBlock Text="{Binding ConfigError}" TextWrapping="Wrap" Foreground="Black" />
+    </Border>
+
+    <Border DockPanel.Dock="Top" Background="#FFE082" Padding="8" IsVisible="{Binding HasConnectionProblem}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding ConnectionText}" TextWrapping="Wrap" Foreground="Black" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Content="Połącz ponownie" Margin="10,0,0,0" Command="{Binding ReconnectCommand}" />
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Top" Background="#FFCDD2" Padding="8" IsVisible="{Binding HasError}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding ErrorText}" TextWrapping="Wrap" Foreground="Black" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Content="OK" Margin="10,0,0,0" Command="{Binding DismissErrorCommand}" />
+      </Grid>
+    </Border>
+
+    <ContentControl Content="{Binding CurrentScreen}" IsVisible="{Binding IsConfigOk}">
+      <ContentControl.DataTemplates>
+        <DataTemplate DataType="vm:StartViewModel">
+          <views:StartView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:LobbyViewModel">
+          <views:LobbyView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:GameViewModel">
+          <views:GameView />
+        </DataTemplate>
+      </ContentControl.DataTemplates>
+    </ContentControl>
+  </DockPanel>
+</Window>

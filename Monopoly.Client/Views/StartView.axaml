@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             x:Class="Monopoly.Client.Views.StartView"
+             x:DataType="vm:StartViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Width="460" Margin="20" Padding="24" CornerRadius="12" Background="#F3F3F3"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="12">
+        <TextBlock Text="MONOPOLY" FontSize="40" FontWeight="Black" HorizontalAlignment="Center" />
+
+        <TextBlock Text="Nazwa gracza" FontWeight="SemiBold" />
+        <TextBox Text="{Binding PlayerName}" PlaceholderText="np. Ania" MaxLength="30" />
+
+        <!-- Pawn picture: chosen here, sent to the server right after connecting (can be changed in the lobby too). -->
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+          <Border Grid.Column="0" Width="64" Height="64" CornerRadius="32" ClipToBounds="True" Background="#BDBDBD"
+                  BorderBrush="White" BorderThickness="2">
+            <Panel>
+              <TextBlock Text="?" FontSize="30" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"
+                         VerticalAlignment="Center" IsVisible="{Binding HasNoAvatarPreview}" />
+              <Image Source="{Binding AvatarPreview}" Stretch="UniformToFill" IsVisible="{Binding HasAvatarPreview}" />
+            </Panel>
+          </Border>
+          <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="Zdjęcie na pionku (opcjonalnie)" FontWeight="SemiBold" />
+            <Button x:Name="PickAvatarButton" Content="Wybierz zdjęcie..." />
+          </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Adres serwera" FontWeight="SemiBold" />
+        <TextBox Text="{Binding ServerUrl}" PlaceholderText="http://adres-serwera:port" />
+
+        <Button Content="Utwórz nowy pokój" Command="{Binding CreateRoomCommand}"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+
+        <TextBlock Text="albo dołącz do pokoju znajomego" HorizontalAlignment="Center" />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox Grid.Column="0" Text="{Binding RoomCode}" PlaceholderText="Kod pokoju" MaxLength="12" Margin="0,0,8,0" />
+          <Button Grid.Column="1" Content="Dołącz" Command="{Binding JoinRoomCommand}" />
+        </Grid>
+
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+
+        <Border Background="#FFCDD2" CornerRadius="6" Padding="8" IsVisible="{Binding HasError}">
+          <TextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" Foreground="Black" />
+        </Border>
+
+        <TextBlock TextWrapping="Wrap" FontSize="12"
+                   Text="Jeśli wrócisz z tą samą nazwą do gry, która trwa, wrócisz na swoje miejsce." />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

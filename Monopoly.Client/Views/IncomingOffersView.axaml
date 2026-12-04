@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             x:Class="Monopoly.Client.Views.IncomingOffersView"
+             x:DataType="vm:TradeViewModel">
+  <!-- The list of ALL open trades of the game (player with player, what for what). The file keeps its old name.
+       Offers for me are yellow: "Akceptuj" first asks for a confirmation ("Potwierdź"), because trades have no limits. -->
+  <Border Background="#F7F7F7" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8" Padding="6">
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Otwarte wymiany" FontWeight="SemiBold" Margin="0,0,0,4" />
+      <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding OpenTrades}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:TradeOfferViewModel">
+              <Border Background="{Binding RowBrush}" CornerRadius="6" Padding="6" Margin="0,0,0,4">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding ProposerText}" FontSize="12" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding TargetText}" FontSize="12" TextWrapping="Wrap" />
+
+                  <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0" IsVisible="{Binding ShowAnswerButtons}">
+                    <Button Content="Akceptuj" Command="{Binding AskAcceptCommand}" />
+                    <Button Content="Odrzuć" Command="{Binding RejectCommand}" />
+                  </StackPanel>
+
+                  <StackPanel Spacing="4" Margin="0,4,0,0" IsVisible="{Binding ShowConfirmButtons}">
+                    <TextBlock Text="Na pewno? Wymiana wykona się od razu." FontSize="12" FontStyle="Italic" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Button Content="Potwierdź wymianę" Command="{Binding ConfirmAcceptCommand}" Background="#A5D6A7" Foreground="Black" />
+                      <Button Content="Wróć" Command="{Binding BackCommand}" />
+                    </StackPanel>
+                  </StackPanel>
+
+                  <Button Content="Wycofaj propozycję" Command="{Binding CancelCommand}" HorizontalAlignment="Left"
+                          Margin="0,4,0,0" IsVisible="{Binding IsOutgoing}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</UserControl>

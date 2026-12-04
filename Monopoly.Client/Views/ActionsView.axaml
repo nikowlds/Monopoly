@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             xmlns:views="using:Monopoly.Client.Views"
+             x:Class="Monopoly.Client.Views.ActionsView"
+             x:DataType="vm:ActionsViewModel">
+  <!-- The menu: what is going on at the top; at the bottom the open trades, the trade button,
+       and in one row "Zakończ turę" (bottom left) and the big "Rzuć kością". Decisions (buy, jail) are pop-up windows. -->
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="10">
+
+    <TextBlock Grid.Row="0" Text="{Binding PromptText}" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="15" MinHeight="48" />
+
+    <StackPanel Grid.Row="1" Spacing="2">
+      <TextBlock Text="{Binding TurnClockText}" FontSize="16" FontWeight="Bold" Foreground="#C62828" IsVisible="{Binding HasTurnClock}" />
+      <TextBlock Text="Pionek się porusza..." FontStyle="Italic" FontSize="12" IsVisible="{Binding IsBusy}" />
+    </StackPanel>
+
+    <Button Grid.Row="2" Content="Bankructwo" Command="{Binding AskBankruptcyCommand}" HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Center" VerticalAlignment="Top" Margin="0,8,0,0" Background="#EF9A9A" Foreground="Black" />
+
+    <StackPanel Grid.Row="3" Spacing="8" Margin="0,6,0,0">
+      <!-- The panel carries the visibility; the list gets the trade view model. -->
+      <Panel IsVisible="{Binding Trade.HasOpenTrades}">
+        <views:IncomingOffersView DataContext="{Binding Trade}" />
+      </Panel>
+
+      <Button Content="Wymiana..." Command="{Binding OpenTradeCommand}" HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center" Height="44" FontSize="16" />
+
+      <Grid ColumnDefinitions="*,2*" ColumnSpacing="8">
+        <Button Grid.Column="0" Command="{Binding EndTurnCommand}" Height="64" VerticalAlignment="Bottom"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+          <TextBlock Text="Zakończ turę" TextWrapping="Wrap" TextAlignment="Center" FontSize="14" />
+        </Button>
+
+        <Button Grid.Column="1" Command="{Binding RollCommand}" Height="80" VerticalAlignment="Bottom"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+          <TextBlock Text="Rzuć kością" FontSize="22" FontWeight="Bold" />
+        </Button>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</UserControl>

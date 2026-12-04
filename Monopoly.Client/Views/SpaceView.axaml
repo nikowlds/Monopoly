@@ -1,0 +1,134 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             x:Class="Monopoly.Client.Views.SpaceView"
+             x:DataType="vm:SpaceViewModel">
+  <Border BorderBrush="#2B2B2B" BorderThickness="1" Background="#EDF5E9" ClipToBounds="True">
+    <Panel>
+      <Border Background="#C62828" CornerRadius="3" Padding="6,1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,2,0,0"
+              ZIndex="5" IsHitTestVisible="False" IsVisible="{Binding IsMortgaged}">
+        <TextBlock Text="ZASTAW" FontSize="12" FontWeight="Bold" Foreground="White" />
+      </Border>
+
+      <!-- Ordinary space: country strip on the inner edge, then name, price, owner, buildings, pawns. -->
+      <DockPanel IsVisible="{Binding IsNotCorner}" Opacity="{Binding MortgageOpacity}">
+        <Border DockPanel.Dock="Bottom" Height="28" Background="{Binding CountryBrush}" IsVisible="{Binding ShowBottomStrip}" />
+        <Border DockPanel.Dock="Top" Height="28" Background="{Binding CountryBrush}" IsVisible="{Binding ShowTopStrip}" />
+        <Border DockPanel.Dock="Left" Width="28" Background="{Binding CountryBrush}" IsVisible="{Binding ShowLeftStrip}" />
+        <Border DockPanel.Dock="Right" Width="28" Background="{Binding CountryBrush}" IsVisible="{Binding ShowRightStrip}" />
+
+        <StackPanel Margin="3" Spacing="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+
+          <!-- Icons of railroads and utilities (drawn, so no special fonts are needed). -->
+          <Panel Width="38" Height="38" HorizontalAlignment="Center" IsVisible="{Binding HasIcon}">
+            <Path Data="F0 M2,2 H14 V12 H2 Z M4,4 H12 V8 H4 Z M3.5,14 A1.5,1.5 0 1 0 6.5,14 A1.5,1.5 0 1 0 3.5,14 Z M9.5,14 A1.5,1.5 0 1 0 12.5,14 A1.5,1.5 0 1 0 9.5,14 Z"
+                  Fill="#3A3A3A" Stretch="Uniform" IsVisible="{Binding IsRailroad}" />
+            <Path Data="M9,0 L2,10 H7 L6,18 L14,7 H9 Z"
+                  Fill="#E0A800" Stroke="#6B5300" StrokeThickness="0.6" Stretch="Uniform" IsVisible="{Binding IsElectricity}" />
+            <Path Data="M8,0 C8,0 1,8 1,12 A7,6 0 0 0 15,12 C15,8 8,0 8,0 Z"
+                  Fill="#2F8FD8" Stroke="#14527F" StrokeThickness="0.6" Stretch="Uniform" IsVisible="{Binding IsWater}" />
+          </Panel>
+
+          <TextBlock Text="?" FontSize="40" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" IsVisible="{Binding IsChance}" />
+          <TextBlock Text="$" FontSize="40" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" IsVisible="{Binding IsFund}" />
+          <Image Source="{Binding DeckImage}" Width="52" Height="52" Stretch="Uniform" HorizontalAlignment="Center" IsVisible="{Binding HasDeckImage}" />
+
+          <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" />
+          <TextBlock Text="{Binding PriceText}" FontSize="14" TextAlignment="Center" IsVisible="{Binding HasPrice}" />
+          <TextBlock Text="{Binding TaxText}" FontSize="14" TextAlignment="Center" IsVisible="{Binding HasTaxText}" />
+
+          <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center" IsVisible="{Binding HasOwner}">
+            <Ellipse Width="14" Height="14" Fill="{Binding OwnerBrush}" Stroke="#222222" StrokeThickness="0.8" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding OwnerName}" FontSize="13" VerticalAlignment="Center" />
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding HasBuildings}" HorizontalAlignment="Center" Spacing="1">
+            <ItemsControl ItemsSource="{Binding BuildingMarkers}" HorizontalAlignment="Center">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="2" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:BuildingMarker">
+                  <Border Width="{Binding Size}" Height="{Binding Size}" Background="{Binding Brush}" BorderBrush="#222222" BorderThickness="1" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding BuildingsText}" FontSize="12" TextAlignment="Center" />
+          </StackPanel>
+
+          <ItemsControl ItemsSource="{Binding Pawns}" HorizontalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PlayerViewModel">
+                <Border Width="{Binding PawnSize}" Height="{Binding PawnSize}" CornerRadius="{Binding PawnCornerRadius}" Margin="1" ClipToBounds="True"
+                        Background="{Binding Brush}" BorderBrush="White" BorderThickness="2">
+                  <Panel>
+                    <TextBlock Text="{Binding Initial}" FontSize="{Binding PawnFontSize}" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+                    <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                  </Panel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Corner space: big name, caption, pawns; the Jail corner also has the "Uwięzieni" zone. -->
+      <StackPanel IsVisible="{Binding IsCorner}" Margin="6" Spacing="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center" />
+        <TextBlock Text="{Binding Caption}" FontSize="14" TextAlignment="Center" />
+
+        <ItemsControl ItemsSource="{Binding Pawns}" HorizontalAlignment="Center">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:PlayerViewModel">
+                <Border Width="{Binding PawnSize}" Height="{Binding PawnSize}" CornerRadius="{Binding PawnCornerRadius}" Margin="1" ClipToBounds="True"
+                        Background="{Binding Brush}" BorderBrush="White" BorderThickness="2">
+                  <Panel>
+                    <TextBlock Text="{Binding Initial}" FontSize="{Binding PawnFontSize}" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+                    <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                  </Panel>
+                </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border IsVisible="{Binding IsJail}" BorderBrush="#E65100" BorderThickness="2" Background="#FFE9D6" CornerRadius="4" Padding="4" MinHeight="44">
+          <StackPanel Spacing="2">
+            <TextBlock Text="Uwięzieni" FontSize="14" FontWeight="SemiBold" Foreground="Black" TextAlignment="Center" />
+            <ItemsControl ItemsSource="{Binding JailedPawns}" HorizontalAlignment="Center">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:PlayerViewModel">
+                <Border Width="{Binding PawnSize}" Height="{Binding PawnSize}" CornerRadius="{Binding PawnCornerRadius}" Margin="1" ClipToBounds="True"
+                        Background="{Binding Brush}" BorderBrush="#BF360C" BorderThickness="2">
+                  <Panel>
+                    <TextBlock Text="{Binding Initial}" FontSize="{Binding PawnFontSize}" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+                    <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                  </Panel>
+                </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+    </Panel>
+  </Border>
+</UserControl>

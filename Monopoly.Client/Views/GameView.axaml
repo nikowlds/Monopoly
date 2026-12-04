@@ -1,0 +1,158 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             xmlns:views="using:Monopoly.Client.Views"
+             x:Class="Monopoly.Client.Views.GameView"
+             x:DataType="vm:GameViewModel">
+  <Grid>
+    <Grid ColumnDefinitions="300,*,340">
+      <!-- Left: room, players and the event log. -->
+      <Grid Grid.Column="0" RowDefinitions="Auto,2*,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="8,6">
+          <TextBlock Grid.Column="0" Text="{Binding RoomCodeText}" VerticalAlignment="Center" FontSize="12" />
+          <Button Grid.Column="1" Content="Wyjdź z gry" Command="{Binding LeaveCommand}" />
+        </Grid>
+
+        <views:PlayersPanelView Grid.Row="1" DataContext="{Binding PlayersPanel}" />
+
+        <Border Grid.Row="2" Margin="8,0,8,8" Padding="6" CornerRadius="6" Background="#F3F3F3">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Dziennik zdarzeń" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding Log}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:LogEntryViewModel">
+                    <Grid ColumnDefinitions="Auto,*" Margin="0,2">
+                      <Panel Grid.Column="0" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Top">
+                        <Border Width="24" Height="24" CornerRadius="12" Background="{Binding IconBrush}" ClipToBounds="True"
+                                BorderBrush="White" BorderThickness="1" IsVisible="{Binding HasIcon}">
+                          <Panel>
+                            <TextBlock Text="{Binding Initial}" FontSize="13" FontWeight="Bold" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+                            <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                          </Panel>
+                        </Border>
+                      </Panel>
+                      <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" FontSize="12" VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </Grid>
+
+      <views:BoardView Grid.Column="1" DataContext="{Binding Board}" />
+
+      <!-- Right: the menu (what to do now, open trades, trade, end of turn, roll). -->
+      <Border Grid.Column="2" Background="#FAFAFA" BorderBrush="#D8D8D8" BorderThickness="1,0,0,0">
+        <views:ActionsView DataContext="{Binding Actions}" />
+      </Border>
+    </Grid>
+
+    <!-- Overlays. The Panel carries the visibility (GameViewModel); the inner view gets its own view model. -->
+    <Panel IsVisible="{Binding Trade.IsOpen}">
+      <views:TradeWindowView DataContext="{Binding Trade}" />
+    </Panel>
+
+    <Grid Background="#99000000" IsVisible="{Binding Actions.IsPurchasePromptVisible}">
+      <Border Width="460" Margin="20" Padding="20" CornerRadius="12" Background="White"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Kupić to pole?" FontSize="24" FontWeight="Bold" />
+          <TextBlock Text="{Binding Actions.PurchasePromptText}" TextWrapping="Wrap" FontSize="16" />
+          <TextBlock Text="Jeśli nie kupisz, pole trafi na licytację dla wszystkich graczy." FontSize="12" FontStyle="Italic" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Kup" Command="{Binding Actions.BuyCommand}" Background="#A5D6A7" Foreground="Black" />
+            <Button Content="Nie kupuj" Command="{Binding Actions.DeclineCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Grid Background="#99000000" IsVisible="{Binding Actions.IsAuctionPromptVisible}">
+      <Border Width="480" Margin="20" Padding="20" CornerRadius="12" Background="White"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{Binding Actions.AuctionTitleText}" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding Actions.AuctionInfoText}" TextWrapping="Wrap" FontSize="15" />
+          <TextBlock Text="{Binding Actions.AuctionClockText}" FontSize="16" FontWeight="SemiBold" Foreground="#C62828" />
+          <TextBlock Text="{Binding Actions.BidLabel}" FontSize="15" />
+          <Slider Minimum="{Binding Actions.BidMin}" Maximum="{Binding Actions.BidMax}" Value="{Binding Actions.BidAmount}"
+                  SmallChange="1" LargeChange="10" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Licytuję" Command="{Binding Actions.BidCommand}" Background="#A5D6A7" Foreground="Black" />
+            <Button Content="Pasuję" Command="{Binding Actions.PassAuctionCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Grid Background="#99000000" IsVisible="{Binding Actions.IsJailCardPromptVisible}">
+      <Border Width="460" Margin="20" Padding="20" CornerRadius="12" Background="White"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Więzienie" FontSize="24" FontWeight="Bold" />
+          <TextBlock Text="{Binding Actions.JailPromptText}" TextWrapping="Wrap" FontSize="16" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Użyj karty" Command="{Binding Actions.UseJailCardCommand}" Background="#A5D6A7" Foreground="Black" />
+            <Button Content="Nie teraz" Command="{Binding Actions.DismissJailPromptCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Grid Background="#99000000" IsVisible="{Binding Actions.IsJailFinePromptVisible}">
+      <Border Width="460" Margin="20" Padding="20" CornerRadius="12" Background="White"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Więzienie" FontSize="24" FontWeight="Bold" />
+          <TextBlock Text="{Binding Actions.JailPromptText}" TextWrapping="Wrap" FontSize="16" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="{Binding Actions.PayJailFineText}" Command="{Binding Actions.PayJailFineCommand}" Background="#FFE082" Foreground="Black" />
+            <Button Content="Rzucam kośćmi" Command="{Binding Actions.DismissJailPromptCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Panel IsVisible="{Binding Details.IsOpen}">
+      <views:SpaceDetailsView DataContext="{Binding Details}" />
+    </Panel>
+
+    <Grid Background="#99000000" IsVisible="{Binding Actions.IsBankruptcyPromptVisible}">
+      <Border Width="440" Margin="20" Padding="20" CornerRadius="12" Background="White"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Ogłosić bankructwo?" FontSize="24" FontWeight="Bold" />
+          <TextBlock TextWrapping="Wrap"
+                     Text="Przegrasz grę natychmiast i nie będzie można tego cofnąć. Twój majątek wróci do banku." />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Tak, bankructwo" Command="{Binding Actions.ConfirmBankruptcyCommand}" Background="#EF9A9A" Foreground="Black" />
+            <Button Content="Anuluj" Command="{Binding Actions.CancelBankruptcyCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Grid Background="#99000000" IsVisible="{Binding IsGameOver}">
+      <Border Width="480" Margin="20" Padding="24" CornerRadius="12" Background="White"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Koniec gry" FontSize="32" FontWeight="Black" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding WinnerText}" FontSize="22" TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" />
+          <Button Content="Wróć do menu" Command="{Binding LeaveCommand}" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- The turn clock sits on top of everything (also above the pop-up windows). -->
+    <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0" Padding="16,6" CornerRadius="16"
+            Background="#E6FFFFFF" BorderBrush="{Binding Actions.TurnClockBrush}" BorderThickness="2" IsHitTestVisible="False"
+            IsVisible="{Binding Actions.HasTurnClock}">
+      <TextBlock Text="{Binding Actions.TurnClockText}" FontSize="22" FontWeight="Bold" Foreground="{Binding Actions.TurnClockBrush}" />
+    </Border>
+  </Grid>
+</UserControl>

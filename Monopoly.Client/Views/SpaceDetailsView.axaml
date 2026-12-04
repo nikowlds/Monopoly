@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Monopoly.Client.ViewModels"
+             x:Class="Monopoly.Client.Views.SpaceDetailsView"
+             x:DataType="vm:SpaceDetailsViewModel">
+  <!-- Opens after clicking a space on the board. -->
+  <Grid Background="#99000000">
+    <Border Width="460" MaxHeight="720" Margin="20" Padding="18" CornerRadius="12" Background="White"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <DockPanel>
+        <Button DockPanel.Dock="Bottom" Content="Zamknij" Command="{Binding CloseCommand}" HorizontalAlignment="Right" Margin="0,10,0,0" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="6">
+            <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Subtitle}" FontSize="13" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding OwnerText}" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding BuildingsText}" />
+
+            <Separator />
+            <ItemsControl ItemsSource="{Binding Lines}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:PriceLine">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                    <TextBlock Grid.Column="0" Text="{Binding Label}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" Margin="12,0,0,0" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Separator />
+            <TextBlock Text="{Binding BuildCostText}" TextWrapping="Wrap" FontSize="13" />
+            <TextBlock Text="{Binding SalePriceText}" TextWrapping="Wrap" FontSize="13" />
+            <TextBlock Text="{Binding MortgageText}" TextWrapping="Wrap" FontSize="13" />
+
+            <Border Background="#FFF1B8" CornerRadius="6" Padding="8" IsVisible="{Binding HasHint}">
+              <TextBlock Text="{Binding HintText}" TextWrapping="Wrap" />
+            </Border>
+
+            <Panel IsVisible="{Binding IsMine}">
+              <StackPanel Spacing="6" Margin="0,6,0,0">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                  <Button Grid.Column="0" Content="Kup domek" Command="{Binding BuildCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                  <Button Grid.Column="1" Content="Sprzedaj domek" Command="{Binding SellHouseCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                  <Button Grid.Column="0" Content="Zastaw" Command="{Binding MortgageCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                  <Button Grid.Column="1" Content="Wykup z zastawu" Command="{Binding RedeemCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                </Grid>
+                <Button Content="Sprzedaj do banku" Command="{Binding SellPropertyCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+              </StackPanel>
+            </Panel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>
